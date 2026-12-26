@@ -1,8 +1,18 @@
 # Grounded or not?
 
-This offline Python 3 checker compares each sentence in an AI answer with the closest sentence in a reference document. It uses only the standard library.
+[**Try the live checker**](https://superdeveloperai.github.io/grounded-or-not/) · [Python checker](checker.py) · [Tests](test_checker.py)
 
-## Run
+A support assistant quotes ₹49 for express pickup. The policy says ₹99. Almost every word matches, but the price changes the answer. This checker shows the verdict and the closest policy sentence for each claim.
+
+[![The checker highlights the difference between ₹49 and ₹99](web/preview.png)](https://superdeveloperai.github.io/grounded-or-not/)
+
+## Try it in the browser
+
+Choose an example or paste a document and an answer, then select **Check claims**. The browser checks the text locally. It sends no pasted text to a server.
+
+## Run the Python CLI
+
+Python 3 is the only requirement. No packages, API keys or network access are needed.
 
 From this folder, run the mixed example with one command.
 
@@ -50,9 +60,15 @@ Summary: 1 supported, 0 partially supported, 1 unsupported
 
 The thresholds are starting heuristics chosen to allow some wording variation. A single claim can be partial. “Return shipping costs are covered worldwide automatically” matches four of six keywords. Case 3 instead has two separate verdicts.
 
+## Web implementation
+
+GitHub Pages serves [index.html](index.html) from the main branch. [The interface](web/app.mjs) loads the same example files as the CLI. [The JavaScript checker](web/check.mjs) mirrors the Python rules so the demo needs no backend. Changes to the rules need to be made in both versions.
+
+For a local preview, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [localhost:8000](http://localhost:8000). With Node.js installed, run `node web/parity.mjs` to compare both implementations on the sample files and edge cases.
+
 ## How I used Codex
 
-I specified the interface, examples and edge cases, then reviewed and approved the plan. Codex wrote the checker, sample files, tests and documentation, and ran the tests and examples. I then asked for Indian currency support. Codex updated the examples and tested rupee amounts and currency mismatches.
+I specified the interface, examples and edge cases, then reviewed and approved the plan. Codex wrote the checker, sample files, tests and documentation, and ran the tests and examples. I then asked for Indian currency support. Codex updated the examples and tested rupee amounts and currency mismatches. I also asked Codex to build and deploy the browser demo.
 
 ## Limitations and next improvement
 
