@@ -54,11 +54,18 @@ footer {padding:22px 0 36px;font-size:13px}
  .editors label,article div {padding:15px}
  .editors label+label,article div+div {border:0;border-top:1px solid #dce7e4}
  textarea {min-height:90px;height:105px}
- #reference {height:180px}
  .actions {flex-wrap:wrap;padding:12px;gap:6px;justify-content:flex-end}
  .actions small {font-size:12px}
  button {padding:10px}
  button span {margin:0}
  .summary {margin:22px 0 12px}
  article+article {border-top:6px solid #e2eeea}
+}
+@media(max-width:760px){
+ #reference {height:260px}
+ .actions small {width:100%}
+ .actions button[type=submit] {flex:1}
+ @supports (field-sizing:content){
+   #reference, #answer {field-sizing:content;height:auto;max-height:340px}
+ }
 }
