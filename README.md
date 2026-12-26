@@ -33,7 +33,7 @@ The fictional [policy](examples/reference.txt) sets a ₹99 express pickup fee. 
 | Answer | Expected result |
 | --- | --- |
 | [Case 1](examples/case1.txt) | The 30-day refund window is supported. |
-| [Case 2](examples/case2.txt) | The assistant invents a ₹500 welcome voucher. No evidence matches. |
+| [Case 2](examples/case2.txt) | The assistant invents ₹500 cashback. The closest sentence mentions return shipping, but promises no cashback. |
 | [Case 3](examples/case3.txt) | The payment method is correct, but the assistant quotes the wrong fee. |
 | [Case 4](examples/case4.txt) | Partial support. The policy covers return shipping but says nothing about automatic worldwide coverage. |
 | [Case 5](examples/case5.txt) | Contradiction. The answer reverses the shipping rule. |
@@ -42,11 +42,11 @@ The fictional [policy](examples/reference.txt) sets a ₹99 express pickup fee. 
 The mixed example prints the closest policy sentence even when it contradicts the answer.
 
 ```text
-Claim: Refunds go back to the original payment method.
+Claim: Your refund will be credited back to your original payment method.
 Verdict: supported
 Evidence: Refunds go back to the original payment method.
 
-Claim: Express pickup costs ₹49 per order.
+Claim: You will be charged ₹49 per order for express pickup.
 Verdict: unsupported
 Evidence: Express pickup costs ₹99 per order.
 
@@ -56,7 +56,7 @@ Summary: 1 supported, 0 partially supported, 1 unsupported
 ## How it decides
 
 1. Split both texts after a period, question mark or exclamation mark followed by whitespace.
-2. Lowercase each sentence and collect unique keywords. Set aside common words, numbers, dates and negation markers.
+2. Lowercase each sentence and collect unique keywords. Treat “refund” and “refunds” as the same keyword. Set aside common words such as “you” and “your”, numbers, dates and negation markers.
 3. Choose the reference sentence sharing the most keywords. Break ties by preferring matching values and negation, then document order.
 4. If any extracted claim value is missing or negation differs, mark the claim unsupported. The checker treats ₹99, Rs. 99 and INR 99 as equivalent. Otherwise, extracted values must match as written after lowercasing. For example, 60 days conflicts with 30 days. The checker recognizes digits, common numeric dates and English month names with a day.
 5. Divide shared keywords by total claim keywords. At least 80% is supported, 40% to under 80% is partially supported, and less than 40% is unsupported. No keyword match means unsupported.
@@ -98,7 +98,7 @@ To check the interface manually, open **Mixed answer** and change ₹49 to ₹99
 
 ## How I used Codex
 
-I specified the interface, examples and edge cases, then reviewed and approved the plan. Codex wrote the checker, sample files, tests and documentation, and ran the tests and examples. I then asked for Indian currency support. Codex updated the examples and tested rupee amounts and currency mismatches. I also asked Codex to build and deploy the browser demo.
+I reviewed the plan and wrote the three core answers in my own words. Codex implemented the checker, drafted the extra cases, and ran the tests. My wording exposed two false partial matches, so we adjusted the common word list and normalised “refunds” to “refund” in both implementations. Codex also built and deployed the browser demo.
 
 ## Limitations and next improvement
 

@@ -5,7 +5,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-STOP_WORDS = set("a an the is are was were be can do does did of on to in and for by".split())
+STOP_WORDS = set("a an the is are was were be can do does did of on to in and for by you your will from".split())
 NEGATIONS = set("no not never without neither nor cannot".split())
 # Keep dates together so a matching year alone cannot validate a different date.
 MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
@@ -26,6 +26,7 @@ def features(sentence):
     text = sentence.lower().replace("’", "'").replace("n't", " not")
     # Treat ₹99, Rs. 99 and INR 99 as the same amount.
     text = re.sub(r"(?:₹|\b(?:inr|rs\.?))\s*(?=\d)", "₹", text)
+    text = re.sub(r"\brefunds\b", "refund", text)
     values = set(VALUE.findall(text))
     words = set(re.findall(r"\w+", VALUE.sub(" ", text)))
     keywords = words - STOP_WORDS - NEGATIONS

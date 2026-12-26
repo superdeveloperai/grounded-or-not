@@ -1,4 +1,4 @@
-import { reviewClaims, split } from "./check.mjs?v=3";
+import { reviewClaims, split } from "./check.mjs?v=4";
 
 const byId = (id) => document.getElementById(id);
 const reference = byId("reference");
@@ -93,7 +93,7 @@ async function loadExamples() {
   const files = ["reference", "case1", "case2", "case3", "case4", "case5", "case6"];
   const examples = await Promise.all(
     files.map(async (file) => {
-      const response = await fetch("examples/" + file + ".txt");
+      const response = await fetch("examples/" + file + ".txt?v=4");
       if (!response.ok) throw Error(file);
       return (await response.text()).trim();
     }),

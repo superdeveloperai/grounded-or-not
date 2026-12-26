@@ -1,5 +1,5 @@
 // Browser version of checker.py. Keep matching rules in sync with the CLI.
-const stop = new Set("a an the is are was were be can do does did of on to in and for by".split(" "));
+const stop = new Set("a an the is are was were be can do does did of on to in and for by you your will from".split(" "));
 const negatives = new Set("no not never without neither nor cannot".split(" "));
 const month =
   "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
@@ -18,6 +18,7 @@ export function split(text) {
 function features(sentence) {
   const text = sentence
     .toLowerCase()
+    .replace(/\brefunds\b/g, "refund")
     .replaceAll("’", "'")
     .replaceAll("n't", " not")
     .replace(/(?:₹|\b(?:inr|rs\.?))\s*(?=\d)/g, "₹");

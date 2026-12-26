@@ -14,18 +14,24 @@ class CheckerTests(unittest.TestCase):
     def test_supported(self):
         claim = example("case1").strip()
         self.assertEqual(check(example("reference"), claim), [
-            {"claim": claim, "verdict": "supported", "evidence": claim}
+            {"claim": claim, "verdict": "supported", "evidence": "Customers can request refunds within 30 days of purchase."}
         ])
 
     def test_invented_fact(self):
         result = check(example("reference"), example("case2"))[0]
         self.assertEqual(result["verdict"], "unsupported")
-        self.assertIsNone(result["evidence"])
+        # "Return" overlaps, but the shipping policy never promises cashback.
+        self.assertEqual(result["evidence"], "Return shipping costs are covered.")
 
     def test_mixed(self):
         results = check(example("reference"), example("case3"))
         self.assertEqual([r["verdict"] for r in results], ["supported", "unsupported"])
         self.assertEqual(results[1]["evidence"], "Express pickup costs ₹99 per order.")
+
+    def test_corrected_pickup_fee(self):
+        answer = example("case3").replace("₹49", "₹99")
+        results = check(example("reference"), answer)
+        self.assertEqual([r["verdict"] for r in results], ["supported", "supported"])
 
     def test_rupee_formats(self):
         for amount in ("₹99", "₹ 99", "INR 99", "Rs. 99", "Rs 99"):
