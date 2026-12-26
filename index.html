@@ -1,50 +1,101 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grounded or Not? · Answer checker</title>
-<link rel="stylesheet" href="web/style.css">
-<link rel="icon" href="web/logo.svg">
-<script type="module" src="web/app.mjs"></script>
-</head>
-<body>
-<header><nav>
-<strong><img src="web/logo.svg" alt="" width="34">Grounded or Not?</strong>
-<a href="https://github.com/superdeveloperai/grounded-or-not#how-it-decides">How it works</a>
-<a href="https://github.com/superdeveloperai/grounded-or-not">GitHub ↗</a>
-</nav></header>
-<main>
-<section class="intro">
-<div><h1>Check an AI answer</h1>
-<p>Compare each claim with the closest sentence in your reference.</p></div>
-<label class="examples">Example
-<select id="sample">
-<option value="3">Mixed answer</option>
-<option value="1">Supported answer</option>
-<option value="2">Invented benefit</option>
-<option value="4">Partial match</option>
-<option value="" disabled>Custom text</option>
-</select></label>
-</section>
-<form>
-<div class="editors">
-<label for="reference"><span><b>Reference document</b><small id="sourceCount"></small></span>
-<textarea id="reference" required placeholder="Paste your policy or other source text here."></textarea></label>
-<label for="answer"><span><b>AI answer</b><small id="answerCount"></small></span>
-<textarea id="answer" required placeholder="Paste the answer you want to check."></textarea></label>
-</div>
-<div class="actions">
-<small><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> Text stays in your browser</small>
-<button type="button" id="clear">Clear</button>
-<button type="submit">Check claims <span aria-hidden="true">→</span></button>
-</div>
-</form>
-<section id="results" tabindex="-1" aria-labelledby="title">
-<div class="summary"><h2 id="title">Claim review</h2><p id="counts" role="status"></p></div>
-<div id="rows"></div>
-</section>
-<footer>Keyword matching can miss paraphrases and implied facts. Review the evidence before relying on a verdict.</footer>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare each sentence of an AI answer with a reference policy. See the matching evidence and why a claim passed or failed."
+    />
+    <title>Grounded or Not? · Answer checker</title>
+    <link rel="stylesheet" href="web/style.css" />
+    <link rel="icon" href="web/logo.svg" />
+    <script type="module" src="web/app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><img src="web/logo.svg" alt="" width="34" />Grounded or Not?</strong>
+        <a href="https://github.com/superdeveloperai/grounded-or-not#how-it-decides">How it works</a>
+        <a href="https://github.com/superdeveloperai/grounded-or-not">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <noscript
+        >Enable JavaScript to check text here, or use the Python checker linked on GitHub.</noscript
+      >
+      <section class="intro">
+        <div>
+          <h1>Check an AI answer</h1>
+          <p>Compare each claim with the closest sentence in your reference.</p>
+        </div>
+        <label class="examples"
+          >Example
+          <select id="sample">
+            <option value="3">Mixed answer</option>
+            <option value="1">Supported answer</option>
+            <option value="2">Invented benefit</option>
+            <option value="4">Partial match</option>
+            <option value="5">Contradiction</option>
+            <option value="6">Off topic</option>
+            <option value="" disabled>Custom text</option>
+          </select></label
+        >
+      </section>
+      <form>
+        <div class="editors">
+          <label for="reference"
+            ><span><b>Reference document</b><small id="sourceCount"></small></span>
+            <textarea
+              spellcheck="false"
+              autocomplete="off"
+              id="reference"
+              required
+              placeholder="Paste your policy or other source text here."
+            ></textarea>
+          </label>
+          <label for="answer"
+            ><span><b>AI answer</b><small id="answerCount"></small></span>
+            <textarea
+              spellcheck="false"
+              autocomplete="off"
+              id="answer"
+              required
+              placeholder="Paste the answer you want to check."
+            ></textarea>
+          </label>
+        </div>
+        <div class="actions">
+          <small
+            ><svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 1 1 8 0v3" />
+            </svg>
+            Checked in your browser</small
+          >
+          <button type="button" id="clear">Clear both</button>
+          <button type="submit">Check claims</button>
+        </div>
+      </form>
+      <section id="results" tabindex="-1" aria-labelledby="title">
+        <div class="summary">
+          <h2 id="title">Claim review</h2>
+          <p id="counts" role="status"></p>
+        </div>
+        <div id="rows"></div>
+      </section>
+      <footer>
+        Keyword matching can miss paraphrases and implied facts. Review the evidence before relying on a
+        verdict.
+      </footer>
+    </main>
+  </body>
 </html>

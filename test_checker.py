@@ -41,6 +41,21 @@ class CheckerTests(unittest.TestCase):
             self.assertEqual(check(reference, claim)[0]["verdict"], "unsupported")
         self.assertEqual(check(reference, reference)[0]["verdict"], "supported")
 
+    def test_extra_examples(self):
+        for name, verdict in [("case4", "partially supported"),
+                              ("case5", "unsupported"), ("case6", "unsupported")]:
+            with self.subTest(name=name):
+                result = check(example("reference"), example(name))
+                self.assertEqual([item["verdict"] for item in result], [verdict])
+
+    def test_thresholds(self):
+        claim = "Standard pickup fees apply weekly."
+        for source, verdict in [("Standard pickup fees apply.", "supported"),
+                                ("Pickup fees.", "partially supported"),
+                                ("Pickup.", "unsupported")]:
+            with self.subTest(source=source):
+                self.assertEqual(check(source, claim)[0]["verdict"], verdict)
+
     def test_partial(self):
         result = check(example("reference"), "Return shipping costs are covered worldwide automatically.")
         self.assertEqual(result[0]["verdict"], "partially supported")
