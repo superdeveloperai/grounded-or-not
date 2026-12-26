@@ -1,0 +1,2 @@
+Refunds go back to the original payment method.
+Express pickup costs ₹49 per order.
