@@ -1,4 +1,4 @@
-import { reviewClaims, split } from "./check.mjs";
+import { reviewClaims, split } from "./check.mjs?v=3";
 
 const byId = (id) => document.getElementById(id);
 const reference = byId("reference");

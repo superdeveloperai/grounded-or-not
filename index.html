@@ -8,9 +8,9 @@
       content="Compare each sentence of an AI answer with a reference policy. See the matching evidence and why a claim passed or failed."
     />
     <title>Grounded or Not? · Answer checker</title>
-    <link rel="stylesheet" href="web/style.css" />
+    <link rel="stylesheet" href="web/style.css?v=3" />
     <link rel="icon" href="web/logo.svg" />
-    <script type="module" src="web/app.mjs"></script>
+    <script type="module" src="web/app.mjs?v=3"></script>
   </head>
   <body>
     <header>
@@ -27,7 +27,7 @@
       <section class="intro">
         <div>
           <h1>Check an AI answer</h1>
-          <p>Compare each claim with the closest sentence in your reference.</p>
+          <p>Edit either text box, then select Check claims to see what the reference supports.</p>
         </div>
         <label class="examples"
           >Example
@@ -88,7 +88,7 @@
       <section id="results" tabindex="-1" aria-labelledby="title">
         <div class="summary">
           <h2 id="title">Claim review</h2>
-          <p id="counts" role="status"></p>
+          <p id="counts" role="status">Loading checker… If this persists, reload in a modern browser with JavaScript enabled.</p>
         </div>
         <div id="rows"></div>
       </section>

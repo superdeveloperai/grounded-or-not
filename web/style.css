@@ -158,13 +158,14 @@ textarea {
   width: 100%;
   resize: vertical;
   min-height: 140px;
-  height: 168px;
+  height: 190px;
   margin-top: 10px;
-  border: 0;
-  padding: 3px 0;
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  padding: 10px 12px;
   background: var(--paper);
   font:
-    16px/1.72 system-ui,
+    16px/1.56 system-ui,
     sans-serif;
 }
 :focus-visible {
